@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ThemeSwitch</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #ffffff;
+      color: #222;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    header {
+      background-color: #f0f0f0;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #007bff;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #0056b3;
+    }
+
+    #toggle-btn {
+      padding: 10px 20px;
+      margin-top: 10px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    #toggle-btn:hover {
+      background-color: #0056b3;
+    }
+
+    .main-content, .about-content, .funfacts-content {
+      text-align: center;
+      padding: 30px;
+    }
+
+    .image {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .image:hover {
+      transform: scale(1.05);
+    }
+
+    #explore-btn {
+      padding: 10px 20px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    #explore-btn:hover {
+      background-color: #1e7e34;
+    }
+
+    .features {
+      padding: 30px;
+      text-align: center;
+      background-color: #eeeeee;
+      transition: all 0.5s ease;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      background-color: #f0f0f0;
+      padding: 15px;
+      margin-top: 40px;
+    }
+
+    .about-layout, .funfacts-layout {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      padding: 30px;
+    }
+
+    .about-text, .fun-text {
+      max-width: 500px;
+      text-align: left;
+    }
+
+    .about-text h2:hover,
+    .about-text p:hover,
+    .fun-text h2:hover,
+    .fun-text p:hover {
+      color: #007bff;
+      transition: color 0.3s ease;
+    }
+
+    /* Dark Mode */
+    body.dark {
+      background-color: #121212;
+      color: #f0f0f0;
+    }
+
+    body.dark header,
+    body.dark footer {
+      background-color: #1e1e1e;
+    }
+
+    body.dark .features {
+      background-color: #2a2a2a;
+    }
+
+    body.dark #toggle-btn {
+      background-color: #f1c40f;
+      color: black;
+    }
+
+    body.dark #toggle-btn:hover {
+      background-color: #d4ac0d;
+    }
+
+    body.dark #explore-btn {
+      background-color: #17a2b8;
+    }
+
+    body.dark #explore-btn:hover {
+      background-color: #117a8b;
+    }
+
+    .section-hidden {
+      display: none;
+    }
+
+    .section-visible {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="title">Welcome to ThemeSwitch!</h1>
+    <nav>
+      <a href="#" onclick="showSection('home')">Home</a>
+      <a href="#" onclick="showSection('about')">About</a>
+      <a href="#" onclick="showSection('fun')">Fun Facts</a>
+    </nav>
+    <button id="toggle-btn">🌙 To Dark Mode</button>
+  </header>
+
+  <!-- HOME -->
+  <section id="home" class="section-visible">
+    <div class="main-content">
+      <h2>Welcome!</h2>
+      <p>This site lets you switch between Light and Dark modes for comfortable viewing.</p>
+      <img src="C:\Users\divya\Downloads\toggle.png" alt="Tech Image" class="image">
+      <br><br>
+      <button id="explore-btn">🔍 Explore Features</button>
+    </div>
+    <section class="features hidden" id="features">
+      <h2>Features</h2>
+      <ul>
+        <li>🌗 Toggle between Light and Dark Mode</li>
+        <li>💾 Saves your choice even if you reload</li>
+        <li>📱 Works on all devices (Responsive)</li>
+      </ul>
+    </section>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section-hidden">
+    <div class="about-layout">
+      <img src="C:\Users\divya\Downloads\toggle about.png" alt="About Image" class="image">
+      <div class="about-text">
+        <h2>About This Project</h2>
+        <p>This project was built using HTML, CSS, and JavaScript. It focuses on accessibility and user experience, letting users toggle between themes easily.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FUN FACTS -->
+  <section id="fun" class="section-hidden">
+    <div class="funfacts-layout">
+      <div class="fun-text">
+        <h2>Did You Know?</h2>
+        <p>Dark mode can help reduce eye strain and even save battery on OLED screens. Many popular sites now offer this feature as a standard!</p>
+      </div>
+      <img src="C:\Users\divya\Downloads\fun fact.jpg" alt="Fun Image" class="image">
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 My Project</p>
+  </footer>
+
+  <script>
+    const body = document.body;
+    const toggleBtn = document.getElementById("toggle-btn");
+    const title = document.getElementById("title");
+
+    function updateToggleButton() {
+      if (body.classList.contains("dark")) {
+        toggleBtn.textContent = "🔆 To Light Mode";
+        title.textContent = "Dark Mode Toggle Website";
+      } else {
+        toggleBtn.textContent = "🌙 To Dark Mode";
+        title.textContent = "Welcome to ThemeSwitch!";
+      }
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      body.classList.toggle("dark");
+      localStorage.setItem("mode", body.classList.contains("dark") ? "dark" : "light");
+      updateToggleButton();
+    });
+
+    window.onload = () => {
+      const mode = localStorage.getItem("mode");
+      if (mode === "dark") {
+        body.classList.add("dark");
+      } else {
+        body.classList.remove("dark");
+      }
+      updateToggleButton();
+    };
+
+    document.getElementById("explore-btn").addEventListener("click", () => {
+      document.getElementById("features").classList.remove("hidden");
+    });
+
+    function showSection(sectionId) {
+      const sections = ["home", "about", "fun"];
+      sections.forEach(id => {
+        document.getElementById(id).className = "section-hidden";
+      });
+      document.getElementById(sectionId).className = "section-visible";
+    }
+  </script>
+</body>
+</html>
